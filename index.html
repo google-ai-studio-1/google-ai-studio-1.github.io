@@ -74,6 +74,7 @@ button{cursor:pointer}
 .skip:focus{top:1rem}
 
 .hero-wrap{background:var(--hero-bg);color:var(--hero-ink);position:relative;overflow:hidden}
+.hero-wrap a:focus-visible,.hero-wrap button:focus-visible{outline-color:var(--cta-bg)}
 .topbar{
   position:relative;z-index:3;max-width:84rem;margin:0 auto;
   display:flex;align-items:center;gap:1.5rem;
@@ -151,6 +152,38 @@ p{max-width:65ch}
 .collab li:last-child{border-bottom:1px solid var(--line)}
 .collab p{margin:.5rem 0 0;color:var(--muted)}
 .collab .lang{text-align:right;padding-top:.15rem}
+.collab li.featured{
+  background:var(--bubble);border-top:none;
+  padding:1.8rem clamp(1.1rem,3vw,2rem);margin-bottom:.4rem;
+}
+.collab li.featured h3{font-size:var(--text-heading);line-height:1.15;letter-spacing:-.02em}
+.collab li.featured p{color:var(--ink);max-width:58ch}
+.films{
+  display:grid;grid-template-columns:minmax(0,1fr) minmax(0,22.5rem);
+  gap:2rem 3.5rem;align-items:start;
+}
+.films p{margin:.55rem 0 0;color:var(--muted)}
+.reel{margin:0;min-width:0}
+.reel-frame{
+  aspect-ratio:9/16;max-height:40rem;width:100%;
+  background:var(--surface);border:1px solid var(--line);
+}
+button.reel-frame{
+  font:inherit;color:var(--ink);cursor:pointer;text-align:left;
+  display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-end;
+  gap:.8rem;padding:1.4rem;min-height:44px;
+  transition:background-color 180ms cubic-bezier(.22,1,.36,1);
+}
+button.reel-frame:hover{background:var(--bubble)}
+.reel-play{
+  width:3.6rem;height:3.6rem;border-radius:50%;flex:none;
+  background:var(--hero-bg);display:grid;place-items:center;
+}
+.reel-play svg{width:1.3rem;height:1.3rem;fill:var(--cta-bg);margin-left:.2rem}
+.reel-title{font-weight:700;font-size:var(--text-body);line-height:1.4}
+.reel-note{color:var(--muted);font-size:var(--text-sm);line-height:1.5}
+iframe.reel-frame{display:block;border:1px solid var(--line)}
+.reel-open{display:inline-flex;align-items:center;min-height:44px;margin-top:.4rem;font-size:var(--text-sm)}
 code{
   font-family:inherit;font-variant-numeric:tabular-nums;font-weight:700;
   background:var(--bubble);color:var(--ink);padding:.05em .4em;overflow-wrap:anywhere;
@@ -163,7 +196,7 @@ code{
   display:flex;align-items:center;justify-content:space-between;gap:1rem;
   min-height:60px;padding:.6rem .25rem;color:var(--ink);text-decoration:none;font-weight:700;
 }
-.elsewhere a span{color:var(--muted);font-weight:400;font-size:var(--text-sm);text-align:right;overflow-wrap:anywhere}
+.elsewhere a span{color:var(--muted);font-weight:400;font-size:var(--text-sm);text-align:right;overflow-wrap:anywhere;min-width:0}
 .elsewhere a:hover{background:var(--bubble);color:var(--ink)}
 footer{
   max-width:84rem;margin:0 auto;
@@ -174,6 +207,7 @@ footer p{margin:0}
 
 @media(max-width:64rem){
   .repos{grid-template-columns:minmax(0,1fr)}
+  .films{grid-template-columns:minmax(0,1fr) minmax(0,19rem);gap:2rem}
   .facets{opacity:.55}
 }
 @media(max-width:40rem){
@@ -187,13 +221,16 @@ footer p{margin:0}
   section{padding-top:2.4rem}
   .collab li{grid-template-columns:minmax(0,1fr)}
   .collab .lang{text-align:left;order:-1;padding-top:0}
+  .collab li.featured{padding:1.4rem 1.1rem}
+  .films{grid-template-columns:minmax(0,1fr)}
+  .reel{max-width:22.5rem;width:100%}
   .facets{right:0;bottom:0;width:52vw}
   footer{padding:2.2rem 1.25rem 1.8rem}
 }
 @media(prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   h1{animation:none}
-  a,.theme,.cta{transition:none}
+  a,.theme,.cta,button.reel-frame{transition:none}
   .cta:hover{transform:none}
 }
 </style>
@@ -205,8 +242,9 @@ footer p{margin:0}
   <header class="topbar">
     <a class="wordmark" href="#top">Bowo</a>
     <nav aria-label="Sections">
-      <a href="#repositories">Repositories</a>
       <a href="#collaborations">Collaborations</a>
+      <a href="#repositories">Repositories</a>
+      <a href="#films">Films</a>
       <a href="#elsewhere">Elsewhere</a>
     </nav>
     <button class="theme" id="theme" type="button" aria-pressed="false">Dark</button>
@@ -215,7 +253,7 @@ footer p{margin:0}
   <div class="hero" id="top">
     <h1>Bowo</h1>
     <p class="hero-copy">WhatsApp tooling, Android apps, and low-poly films, tested on a low-end phone until they hold up.</p>
-    <a class="cta" href="#repositories">See my repositories</a>
+    <a class="cta" href="#collaborations">See my merged upstream work</a>
   </div>
   <svg class="facets" viewBox="0 0 480 360" aria-hidden="true" focusable="false">
     <polygon points="300,360 405,140 405,360" fill="#14532d"/>
@@ -229,72 +267,88 @@ footer p{margin:0}
 </div>
 
 <main id="main">
-  <section id="repositories" aria-labelledby="repositories-title">
-    <h2 id="repositories-title">My repositories</h2>
-    <p class="section-note">Four public repositories, described the way they are described on GitHub. Everything public I have made there is on this page.</p>
-    <ul class="repos">
-      <li>
-        <span class="lang">Kotlin</span>
-        <h3><a href="https://github.com/google-ai-studio-1/monopoly-android">monopoly-android</a></h3>
-        <p>Metropolis Monopoly is a 3D Android board game with an original world-city board: 22 global properties, 4 Metro Lines, 2 utilities, full official-style rules, auctions, trades, mortgages, and deterministic genius bots. Built with Kotlin, Jetpack Compose, and a Three.js WebView board with synthesized audio. Offline single-player, Android 7.0 and up.</p>
-      </li>
-      <li>
-        <span class="lang">Kotlin</span>
-        <h3><a href="https://github.com/google-ai-studio-1/aemu_postoffice_android">aemu_postoffice_android</a></h3>
-        <p>Android-hosted PSP ad-hoc multiplayer server based on Aemu Postoffice. Provides relay, ad-hoc control, and HTTP status services with foreground service, player/session monitoring, editable configuration and game database, JSON import/export, and log tools. Kotlin + Jetpack Compose; README covers build, networking, operations, and GPL-3.0 licensing.</p>
-      </li>
-      <li>
-        <span class="lang">Skill</span>
-        <h3><a href="https://github.com/google-ai-studio-1/claude-zack-low-poly-films">claude-zack-low-poly-films</a></h3>
-        <p>Claude Zack Low Poly Films is a skill for making 3D cartoon 'what if' explainer shorts in the Zack D. Films' style, in code with real three.js. It builds low-poly people, props and effects, a blue studio sky, slow-motion and red ripples, with edge-tts voice, full-sentence subtitles from edge-tts, and synthesized sound effects, rendered in Remotion.</p>
-      </li>
-      <li>
-        <span class="lang">Kotlin</span>
-        <h3><a href="https://github.com/google-ai-studio-1/gzbeast">gzbeast</a></h3>
-        <p>Android player for the Commodore 64 version of Altered Beast, with a Kotlin C64 runtime, VIC-II video rendering, SID audio synthesis, touch and controller input, and Lua mod support for gameplay hooks, memory, graphics, and assets. Includes the original C64 game data and a built-in guide to the modding API. Built for classic gaming and Lua modding.</p>
-      </li>
-    </ul>
-  </section>
-
   <section id="collaborations" aria-labelledby="collaborations-title">
     <h2 id="collaborations-title">Collaborations and contributions</h2>
-    <p class="section-note">Work in other people's repositories, plus the bot and the films that live outside GitHub.</p>
     <ul class="collab">
-      <li>
+      <li class="featured">
         <div>
-          <h3><a href="https://github.com/qodalf2-svg/zanliex-zapo">zanliex-zapo</a></h3>
-          <p>A WhatsApp library I build with Fauzan as a collaborator. It is a fork of zapo with a single-file SQLite session, a modular socket API, and native view-once support. Install it with <code>npm i zanliex-zapo</code>.</p>
-        </div>
-        <span class="lang">Library</span>
-      </li>
-      <li>
-        <div>
-          <h3><a href="https://github.com/vinikjkkj/zapo/pull/381">zapo pull request #381</a></h3>
-          <p>Added channel media support to the zapo WhatsApp library and was merged upstream. Two follow-up pull requests, <a href="https://github.com/vinikjkkj/zapo/pull/382">#382</a> and <a href="https://github.com/vinikjkkj/zapo/pull/383">#383</a>, cover group status with custom lists and live photos.</p>
+          <h3><a href="https://github.com/vinikjkkj/zapo/pull/381">zapo pull request #381, merged</a></h3>
+          <p>Merged upstream into zapo, the WhatsApp library. It added channel media support. Follow-ups <a href="https://github.com/vinikjkkj/zapo/pull/382">#382</a> and <a href="https://github.com/vinikjkkj/zapo/pull/383">#383</a> cover group status with custom lists and live photos.</p>
         </div>
         <span class="lang">Upstream</span>
       </li>
       <li>
         <div>
-          <h3><a href="https://drive.google.com/file/d/1NcIa-6B1Md_0I7JtE0rgAWa6s-ZFCnp-/view?usp=drivesdk">zapo-bot</a></h3>
-          <p>My own WhatsApp bot. It runs dozens of plugins for statuses, stickers, media, and group tools, and every command has to work in private chats, groups, and channels.</p>
+          <h3><a href="https://github.com/qodalf2-svg/zanliex-zapo">zanliex-zapo</a></h3>
+          <p>A WhatsApp library I build with Fauzan, forked from zapo. Single-file SQLite session and a modular socket API. Install it with <code>npm i zanliex-zapo</code>.</p>
+        </div>
+        <span class="lang">Library</span>
+      </li>
+      <li>
+        <div>
+          <h3><a href="https://github.com/google-ai-studio-1/zapo-bot">zapo-bot</a></h3>
+          <p>My WhatsApp bot: dozens of plugins for statuses, stickers, media, and group tools, working in private chats, groups, and channels.</p>
         </div>
         <span class="lang">Bot</span>
       </li>
       <li>
         <div>
           <h3><a href="https://www.instagram.com/zacklowpolyfilms/">Zack L. Films</a></h3>
-          <p>Where I post low-poly short films.</p>
+          <p>Low-poly short films, posted on Instagram.</p>
         </div>
         <span class="lang">Films</span>
       </li>
     </ul>
   </section>
 
+  <section id="repositories" aria-labelledby="repositories-title">
+    <h2 id="repositories-title">My repositories</h2>
+    <ul class="repos">
+      <li>
+        <span class="lang">Kotlin</span>
+        <h3><a href="https://github.com/google-ai-studio-1/monopoly-android">monopoly-android</a></h3>
+        <p>A 3D Android board game with a world-city board, auctions, trades, mortgages, and offline bots. Kotlin, Jetpack Compose, and a Three.js board.</p>
+      </li>
+      <li>
+        <span class="lang">Kotlin</span>
+        <h3><a href="https://github.com/google-ai-studio-1/aemu_postoffice_android">aemu_postoffice_android</a></h3>
+        <p>An Android-hosted PSP ad-hoc multiplayer server with relay, session monitoring, and editable configuration. Kotlin and Jetpack Compose.</p>
+      </li>
+      <li>
+        <span class="lang">Skill</span>
+        <h3><a href="https://github.com/google-ai-studio-1/claude-zack-low-poly-films">claude-zack-low-poly-films</a></h3>
+        <p>A skill for making low-poly 3D cartoon shorts in code with three.js, edge-tts voice and subtitles, rendered in Remotion.</p>
+      </li>
+      <li>
+        <span class="lang">Kotlin</span>
+        <h3><a href="https://github.com/google-ai-studio-1/gzbeast">gzbeast</a></h3>
+        <p>An Android player for the Commodore 64 version of Altered Beast, with a Kotlin C64 runtime, SID audio, and Lua mod support.</p>
+      </li>
+    </ul>
+  </section>
+
+  <section id="films" aria-labelledby="films-title">
+    <h2 id="films-title">Zack L. Films</h2>
+    <div class="films">
+      <div>
+        <p>Low-poly short films, built in code and posted on Instagram. This one is the fishing film in 3D.</p>
+        <p>Tap the frame to load the official Instagram embed. Nothing from Instagram loads before that.</p>
+      </div>
+      <figure class="reel">
+        <button class="reel-frame" id="reel-load" type="button">
+          <span class="reel-play" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><polygon points="6,3 21,12 6,21"/></svg></span>
+          <span class="reel-title">Watch the 3D fishing film</span>
+          <span class="reel-note">Loads the Instagram reel from zacklowpolyfilms when tapped.</span>
+        </button>
+        <a class="reel-open" href="https://www.instagram.com/reel/Dg8OyjOumyx/">Open the reel on Instagram</a>
+      </figure>
+    </div>
+  </section>
+
   <section id="elsewhere" aria-labelledby="elsewhere-title">
     <h2 id="elsewhere-title">Elsewhere</h2>
-    <p class="section-note">The same name in the places the work actually appears.</p>
     <ul class="elsewhere">
+      <li><a href="mailto:mazarwibowosamoy@gmail.com">Email <span>mazarwibowosamoy@gmail.com</span></a></li>
       <li><a href="https://github.com/google-ai-studio-1">GitHub <span>google-ai-studio-1</span></a></li>
       <li><a href="https://www.instagram.com/zacklowpolyfilms/">Instagram <span>zacklowpolyfilms</span></a></li>
       <li><a href="https://www.threads.com/@zacklowpolyfilms">Threads <span>@zacklowpolyfilms</span></a></li>
@@ -303,7 +357,7 @@ footer p{margin:0}
 </main>
 
 <footer>
-  <p>A personal, non-commercial portfolio. One static page, no trackers.</p>
+  <p>A personal, non-commercial portfolio. One static page, no trackers. Email me at <a href="mailto:mazarwibowosamoy@gmail.com">mazarwibowosamoy@gmail.com</a>.</p>
 </footer>
 
 <script>
@@ -321,6 +375,23 @@ footer p{margin:0}
   document.addEventListener('keydown',function(event){
     var key=(event.key||'').toLowerCase();
     if((event.ctrlKey||event.metaKey)&&(key==='c'||key==='x'||key==='a')){event.preventDefault();}
+  });
+})();
+(function(){
+  var button=document.getElementById('reel-load');
+  if(!button){return;}
+  button.addEventListener('click',function(){
+    var frame=document.createElement('iframe');
+    frame.className='reel-frame';
+    frame.src='https://www.instagram.com/reel/Dg8OyjOumyx/embed/';
+    frame.title='Instagram reel: 3D fishing film by zacklowpolyfilms';
+    frame.width='540';
+    frame.height='960';
+    frame.loading='lazy';
+    frame.setAttribute('allow','encrypted-media; picture-in-picture');
+    frame.setAttribute('allowfullscreen','');
+    button.replaceWith(frame);
+    frame.focus();
   });
 })();
 (function(){
