@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Bowo</title>
 <meta name="description" content="Bowo builds WhatsApp tooling, Android apps, and low-poly short films. Everything public he has made on GitHub, in one place.">
 <meta name="theme-color" content="#0b3d2e">
@@ -53,17 +53,17 @@
   box-sizing:border-box;
   -webkit-user-select:none;-moz-user-select:none;-ms-user-select:none;user-select:none;
   -webkit-touch-callout:none;-webkit-tap-highlight-color:transparent;
-  touch-action:pan-x pan-y;
+  touch-action:pan-x pan-y pinch-zoom;
 }
 ::selection{background:transparent;color:inherit}
 ::-moz-selection{background:transparent;color:inherit}
-html{scroll-behavior:smooth;scrollbar-width:none;-ms-overflow-style:none;touch-action:pan-x pan-y;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+html{scroll-behavior:smooth;scrollbar-width:none;-ms-overflow-style:none;touch-action:pan-x pan-y pinch-zoom;-webkit-text-size-adjust:100%;text-size-adjust:100%}
 html::-webkit-scrollbar,body::-webkit-scrollbar,*::-webkit-scrollbar{display:none;width:0;height:0}
 body{
   margin:0;background:var(--bg);color:var(--ink);
   font-family:"Trebuchet MS","Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;
   font-size:var(--text-body);line-height:1.65;overflow-wrap:break-word;
-  scrollbar-width:none;-ms-overflow-style:none;touch-action:pan-x pan-y;
+  scrollbar-width:none;-ms-overflow-style:none;touch-action:pan-x pan-y pinch-zoom;
 }
 img,svg,a{-webkit-user-drag:none}
 a{color:var(--link);text-underline-offset:.18em;text-decoration-thickness:.08em;cursor:pointer;transition:color 180ms cubic-bezier(.22,1,.36,1),background-color 180ms cubic-bezier(.22,1,.36,1)}
@@ -311,9 +311,6 @@ footer p{margin:0}
   ['contextmenu','selectstart','dragstart','copy','cut'].forEach(function(name){
     document.addEventListener(name,function(event){event.preventDefault();});
   });
-  ['gesturestart','gesturechange','gestureend','dblclick'].forEach(function(name){
-    document.addEventListener(name,function(event){event.preventDefault();},{passive:false});
-  });
   document.addEventListener('selectionchange',function(){
     var selection=window.getSelection();
     if(selection&&!selection.isCollapsed){selection.removeAllRanges();}
@@ -321,17 +318,9 @@ footer p{margin:0}
   document.addEventListener('mousedown',function(event){
     if(event.detail>1){event.preventDefault();}
   });
-  ['touchstart','touchmove'].forEach(function(name){
-    document.addEventListener(name,function(event){
-      if(event.touches&&event.touches.length>1){event.preventDefault();}
-    },{passive:false});
-  });
-  document.addEventListener('wheel',function(event){
-    if(event.ctrlKey||event.metaKey){event.preventDefault();}
-  },{passive:false});
   document.addEventListener('keydown',function(event){
     var key=(event.key||'').toLowerCase();
-    if((event.ctrlKey||event.metaKey)&&(key==='+'||key==='-'||key==='='||key==='0'||key==='c'||key==='x'||key==='a')){event.preventDefault();}
+    if((event.ctrlKey||event.metaKey)&&(key==='c'||key==='x'||key==='a')){event.preventDefault();}
   });
 })();
 (function(){
