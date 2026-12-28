@@ -6,31 +6,42 @@
 <title>Bowo</title>
 <meta name="description" content="Bowo builds WhatsApp tooling, Android apps, and low-poly short films. Everything public he has made on GitHub, in one place.">
 <meta name="theme-color" content="#0b3d2e">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%230b3d2e'/%3E%3Cpolygon points='8,56 32,10 56,56' fill='%23d9fdd3'/%3E%3Cpolygon points='32,10 56,56 32,56' fill='%230b57d0'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%230b3d2e'/%3E%3Cpolygon points='8,56 32,10 56,56' fill='%23d9fdd3'/%3E%3Cpolygon points='32,10 56,56 32,56' fill='%231d6fb8'/%3E%3C/svg%3E">
 <style>
 :root{
   color-scheme:light;
-  --mist:#dce8df;
-  --paper:#f7faf7;
+  --bg:#eef4ee;
+  --surface:#fbfdfb;
   --ink:#10231b;
   --muted:#3d5548;
   --pine:#0b3d2e;
   --pine-soft:#14532d;
-  --link:#0b57d0;
+  --hero-bg:#0b3d2e;
+  --hero-ink:#eafff2;
+  --hero-muted:#cdeeda;
   --bubble:#d9fdd3;
+  --studio:#1d6fb8;
+  --link:#0b57d0;
   --line:#b9cdc0;
   --focus:#0b57d0;
+  --text-heading:clamp(1.9rem,4.5vw,2.6rem);
+  --text-body:1.0625rem;
+  --text-sm:.9375rem;
 }
 :root[data-theme="dark"]{
   color-scheme:dark;
-  --mist:#0c1712;
-  --paper:#122019;
+  --bg:#0a1510;
+  --surface:#101f17;
   --ink:#e6f0e9;
   --muted:#b3c8ba;
   --pine:#8fd8b8;
   --pine-soft:#a8e6c6;
-  --link:#8ab4f8;
+  --hero-bg:#071f16;
+  --hero-ink:#eafff2;
+  --hero-muted:#bfe6cf;
   --bubble:#173d2a;
+  --studio:#7db8e8;
+  --link:#8ab4f8;
   --line:#2a4034;
   --focus:#8ab4f8;
 }
@@ -45,219 +56,255 @@
 html{scroll-behavior:smooth;scrollbar-width:none;-ms-overflow-style:none;touch-action:pan-x pan-y;-webkit-text-size-adjust:100%;text-size-adjust:100%}
 html::-webkit-scrollbar,body::-webkit-scrollbar,*::-webkit-scrollbar{display:none;width:0;height:0}
 body{
-  margin:0;background:var(--mist);color:var(--ink);
+  margin:0;background:var(--bg);color:var(--ink);
   font-family:"Trebuchet MS","Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;
-  font-size:1.0625rem;line-height:1.65;overflow-wrap:break-word;
+  font-size:var(--text-body);line-height:1.65;overflow-wrap:break-word;
   scrollbar-width:none;-ms-overflow-style:none;touch-action:pan-x pan-y;
 }
 img,svg,a{-webkit-user-drag:none}
-a{color:var(--link);text-underline-offset:.18em;text-decoration-thickness:.08em}
+a{color:var(--link);text-underline-offset:.18em;text-decoration-thickness:.08em;cursor:pointer;transition:color 180ms cubic-bezier(.22,1,.36,1),background-color 180ms cubic-bezier(.22,1,.36,1)}
 a:hover{color:var(--pine-soft)}
 a:focus-visible,button:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
-.skip{position:absolute;left:1rem;top:-4rem;z-index:10;background:var(--paper);color:var(--ink);padding:.7rem 1rem;border:2px solid var(--pine)}
+button{cursor:pointer}
+.skip{position:absolute;left:1rem;top:-4rem;z-index:20;background:var(--surface);color:var(--ink);padding:.7rem 1rem;border:2px solid var(--pine)}
 .skip:focus{top:1rem}
-.shell{max-width:78rem;margin:0 auto;display:grid;grid-template-columns:17rem minmax(0,1fr);min-height:100dvh}
-.rail{
-  position:sticky;top:0;align-self:start;height:100dvh;
-  padding:2rem 1.5rem;display:flex;flex-direction:column;gap:1.6rem;
-  border-right:1px solid var(--line);
+
+.hero-wrap{background:var(--hero-bg);color:var(--hero-ink);position:relative;overflow:hidden}
+.topbar{
+  position:relative;z-index:3;max-width:84rem;margin:0 auto;
+  display:flex;align-items:center;gap:1.5rem;
+  padding:.9rem clamp(1.25rem,5vw,4rem);
 }
-.mark{display:flex;align-items:center;gap:.65rem;color:var(--ink);text-decoration:none;font-weight:700;min-height:44px}
-.mark svg{flex:none}
-nav{display:flex;flex-direction:column;gap:.2rem}
+.wordmark{
+  color:var(--hero-ink);text-decoration:none;font-weight:800;
+  font-family:"Century Gothic",Futura,"Trebuchet MS",sans-serif;
+  font-size:1.65rem;letter-spacing:-.03em;line-height:1;
+  display:inline-flex;align-items:center;min-height:44px;margin-right:auto;
+}
+.wordmark:hover{color:var(--bubble)}
+nav{display:flex;align-items:center;gap:.25rem}
 nav a{
-  color:var(--ink);text-decoration:none;display:flex;align-items:center;
-  min-height:44px;padding:.35rem .6rem;margin-left:-.6rem;
+  color:var(--hero-muted);text-decoration:none;font-size:var(--text-sm);
+  display:inline-flex;align-items:center;min-height:44px;padding:.35rem .65rem;
 }
-nav a:hover{background:var(--bubble);color:var(--ink)}
+nav a:hover{color:var(--hero-ink);background:rgba(217,253,211,.14)}
 .theme{
-  font:inherit;cursor:pointer;align-self:flex-start;margin-top:auto;
-  background:var(--paper);color:var(--ink);border:1px solid var(--line);
-  min-height:44px;padding:.4rem .9rem;
+  font:inherit;font-size:var(--text-sm);flex:none;
+  background:transparent;color:var(--hero-ink);
+  border:1px solid var(--hero-muted);border-radius:999px;
+  min-height:44px;padding:.4rem 1rem;
+  transition:background-color 180ms cubic-bezier(.22,1,.36,1),color 180ms cubic-bezier(.22,1,.36,1);
 }
-.theme:hover{border-color:var(--pine)}
-.rail-note{color:var(--muted);font-size:.92rem;margin:0}
-main{background:var(--paper);padding:3rem clamp(1.25rem,5vw,4.5rem) 2rem;min-width:0}
-.hero{max-width:46rem;padding-bottom:2.6rem;border-bottom:3px solid var(--pine)}
+.theme:hover{background:var(--bubble);color:#0b3d2e}
+.hero{
+  position:relative;z-index:2;max-width:84rem;margin:0 auto;
+  padding:clamp(2.5rem,7vw,5.5rem) clamp(1.25rem,5vw,4rem) clamp(3rem,8vw,6rem);
+}
 h1{
-  margin:0;font-size:clamp(4.2rem,13vw,8.5rem);line-height:.92;
-  letter-spacing:-.045em;font-weight:800;color:var(--pine);
+  margin:0;color:var(--hero-ink);
+  font-family:"Century Gothic",Futura,"Trebuchet MS",sans-serif;
+  font-size:clamp(4.5rem,17vw,13rem);line-height:.9;font-weight:800;
+  letter-spacing:-.05em;
+  animation:rise 640ms cubic-bezier(.22,1,.36,1) both;
 }
-.lede{font-size:clamp(1.15rem,2.6vw,1.4rem);line-height:1.55;margin:1.4rem 0 0;max-width:40rem}
-.hero-links{display:flex;flex-wrap:wrap;gap:.7rem;margin-top:1.6rem}
-.btn{
-  display:inline-flex;align-items:center;min-height:48px;padding:.55rem 1.15rem;
-  text-decoration:none;font-weight:700;
+@keyframes rise{from{transform:translateY(26px);opacity:.25}to{transform:none;opacity:1}}
+.hero-copy{
+  margin:1.6rem 0 0;max-width:34rem;color:var(--hero-muted);
+  font-size:var(--text-body);
 }
-.btn-solid{background:var(--pine);color:var(--paper)}
-:root[data-theme="dark"] .btn-solid{color:#0c1712}
-.btn-solid:hover{background:var(--pine-soft);color:var(--paper)}
-:root[data-theme="dark"] .btn-solid:hover{color:#0c1712}
-.btn-line{border:2px solid var(--pine);color:var(--pine)}
-.btn-line:hover{border-color:var(--link);color:var(--link)}
-section{padding:2.6rem 0 .4rem;scroll-margin-top:1rem;max-width:52rem}
-h2{font-size:clamp(1.7rem,4.5vw,2.3rem);line-height:1.15;margin:0 0 .45rem;letter-spacing:-.02em}
-.section-note{color:var(--muted);margin:0 0 1.4rem;max-width:42rem}
-.index{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
-.index li{
-  display:grid;grid-template-columns:minmax(0,1fr) 8.5rem;gap:.4rem 2rem;
-  padding:1.35rem 0;border-bottom:1px solid var(--line);min-width:0;
+.cta{
+  display:inline-flex;align-items:center;min-height:52px;margin-top:1.9rem;
+  padding:.65rem 1.5rem;background:var(--bubble);color:#0b3d2e;
+  font-weight:700;text-decoration:none;border-radius:999px;
+  transition:transform 180ms cubic-bezier(.22,1,.36,1),background-color 180ms cubic-bezier(.22,1,.36,1);
 }
-.index h3{margin:0;font-size:1.25rem;line-height:1.35;overflow-wrap:anywhere}
-.index p{margin:.45rem 0 0;color:var(--muted);max-width:42rem}
-.lang{
-  grid-row:1;grid-column:2;color:var(--pine-soft);font-weight:700;
-  font-size:.92rem;text-align:right;padding-top:.3rem;
+.cta:hover{background:#ffffff;color:#0b3d2e;transform:translateY(-2px)}
+.facets{position:absolute;right:-4rem;bottom:-3rem;width:min(34rem,72vw);height:auto;z-index:1;pointer-events:none}
+
+main{max-width:84rem;margin:0 auto;padding:0 clamp(1.25rem,5vw,4rem)}
+section{padding:clamp(2.6rem,6vw,4.5rem) 0 0;scroll-margin-top:1rem}
+h2{
+  margin:0 0 .5rem;font-size:var(--text-heading);line-height:1.12;
+  letter-spacing:-.025em;color:var(--pine);
+  font-family:"Century Gothic",Futura,"Trebuchet MS",sans-serif;font-weight:800;
 }
-.index .body{grid-column:1;min-width:0}
+.section-note{margin:0 0 1.8rem;color:var(--muted);max-width:65ch}
+h3{margin:0;font-size:var(--text-body);line-height:1.4;overflow-wrap:anywhere}
+h3 a{font-weight:700}
+p{max-width:65ch}
+.lang{color:var(--pine-soft);font-size:var(--text-sm);font-weight:700}
+
+.repos{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 3.5rem}
+.repos li{padding:1.6rem 0;border-top:1px solid var(--line);min-width:0}
+.repos li:first-child{
+  grid-column:1/-1;background:var(--surface);
+  border-top:4px solid var(--studio);
+  padding:1.9rem clamp(1.25rem,3vw,2.25rem) 2rem;margin-bottom:.5rem;
+}
+.repos li:first-child h3{font-size:var(--text-heading);letter-spacing:-.02em}
+.repos p{margin:.55rem 0 0;color:var(--muted)}
+.repos .lang{display:block;margin-bottom:.35rem}
+
+.collab{list-style:none;margin:0;padding:0}
+.collab li{
+  display:grid;grid-template-columns:minmax(0,1fr) 9rem;gap:.4rem 2.5rem;
+  padding:1.5rem 0;border-top:1px solid var(--line);min-width:0;
+}
+.collab li:last-child{border-bottom:1px solid var(--line)}
+.collab p{margin:.5rem 0 0;color:var(--muted)}
+.collab .lang{text-align:right;padding-top:.15rem}
 code{
-  font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.92em;
-  background:var(--bubble);color:var(--ink);padding:.08em .38em;overflow-wrap:anywhere;
+  font-family:inherit;font-variant-numeric:tabular-nums;font-weight:700;
+  background:var(--bubble);color:var(--ink);padding:.05em .4em;overflow-wrap:anywhere;
 }
+
 .elsewhere{list-style:none;margin:0;padding:0}
-.elsewhere li{border-bottom:1px solid var(--line)}
-.elsewhere li:first-child{border-top:1px solid var(--line)}
+.elsewhere li{border-top:1px solid var(--line)}
+.elsewhere li:last-child{border-bottom:1px solid var(--line)}
 .elsewhere a{
   display:flex;align-items:center;justify-content:space-between;gap:1rem;
-  min-height:56px;padding:.5rem .2rem;color:var(--ink);text-decoration:none;font-weight:700;
+  min-height:60px;padding:.6rem .25rem;color:var(--ink);text-decoration:none;font-weight:700;
 }
-.elsewhere a span{color:var(--muted);font-weight:400;font-size:.95rem;text-align:right}
-.elsewhere a:hover{background:var(--bubble)}
-footer{max-width:52rem;border-top:1px solid var(--line);margin-top:2.6rem;padding:1.5rem 0 1rem;color:var(--muted);font-size:.95rem}
-footer p{margin:0;max-width:44rem}
-@media(max-width:52rem){
-  .shell{grid-template-columns:minmax(0,1fr)}
-  .rail{
-    position:static;height:auto;padding:1rem 1.25rem;gap:.8rem;
-    border-right:0;border-bottom:1px solid var(--line);
-  }
-  nav{flex-direction:row;flex-wrap:wrap;gap:.25rem}
-  nav a{margin-left:0;padding:.35rem .55rem}
-  .theme{margin-top:0}
-  .rail-note{display:none}
-  main{padding:2.2rem 1.25rem 1.6rem}
-  .hero{padding-bottom:2rem}
-  section{padding-top:2.1rem}
-  .index li{grid-template-columns:minmax(0,1fr)}
-  .lang{grid-row:auto;grid-column:1;text-align:left;padding-top:0;order:-1}
+.elsewhere a span{color:var(--muted);font-weight:400;font-size:var(--text-sm);text-align:right;overflow-wrap:anywhere}
+.elsewhere a:hover{background:var(--bubble);color:var(--ink)}
+footer{
+  max-width:84rem;margin:0 auto;
+  padding:2.6rem clamp(1.25rem,5vw,4rem) 2.2rem;
+  color:var(--muted);font-size:var(--text-sm);
+}
+footer p{margin:0}
+
+@media(max-width:64rem){
+  .repos{grid-template-columns:minmax(0,1fr)}
+  .facets{opacity:.55}
+}
+@media(max-width:40rem){
+  .topbar{flex-wrap:wrap;gap:.35rem .75rem;padding:.8rem 1.25rem .4rem}
+  .wordmark{font-size:1.45rem}
+  nav{order:3;flex-basis:100%;flex-wrap:wrap}
+  nav a{padding:.35rem .5rem}
+  .hero{padding:2.2rem 1.25rem 3.2rem}
+  h1{font-size:clamp(4.2rem,24vw,7rem)}
+  main{padding:0 1.25rem}
+  section{padding-top:2.4rem}
+  .collab li{grid-template-columns:minmax(0,1fr)}
+  .collab .lang{text-align:left;order:-1;padding-top:0}
+  .facets{right:-7rem;bottom:-2rem}
+  footer{padding:2.2rem 1.25rem 1.8rem}
 }
 @media(prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
+  h1{animation:none}
+  a,.theme,.cta{transition:none}
+  .cta:hover{transform:none}
 }
 </style>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-<div class="shell">
-  <header class="rail">
-    <a class="mark" href="#top" aria-label="Bowo, back to top">
-      <svg width="34" height="34" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" fill="#0b3d2e"/><polygon points="8,56 32,10 56,56" fill="#d9fdd3"/><polygon points="32,10 56,56 32,56" fill="#0b57d0"/></svg>
-      Bowo
-    </a>
+
+<div class="hero-wrap">
+  <header class="topbar">
+    <a class="wordmark" href="#top">Bowo</a>
     <nav aria-label="Sections">
-      <a href="#repositories">My repositories</a>
+      <a href="#repositories">Repositories</a>
       <a href="#collaborations">Collaborations</a>
       <a href="#elsewhere">Elsewhere</a>
     </nav>
-    <p class="rail-note">WhatsApp tooling, Android apps, and low-poly short films, tested on a low-end phone first.</p>
     <button class="theme" id="theme" type="button" aria-pressed="false">Dark</button>
   </header>
 
-  <main id="main">
-    <div class="hero" id="top">
-      <h1>Bowo</h1>
-      <p class="lede">I build WhatsApp tooling, Android apps, and low-poly short films. Most of what I work on starts as something I want to use myself, then gets tested on a low-end Android phone until it holds up. Everything public I have made on GitHub is listed below.</p>
-      <div class="hero-links">
-        <a class="btn btn-solid" href="#repositories">See my repositories</a>
-        <a class="btn btn-line" href="https://github.com/google-ai-studio-1">GitHub profile</a>
-      </div>
-    </div>
-
-    <section id="repositories" aria-labelledby="repositories-title">
-      <h2 id="repositories-title">My repositories</h2>
-      <p class="section-note">Four public repositories, described the way they are described on GitHub.</p>
-      <ul class="index">
-        <li>
-          <span class="lang">Kotlin</span>
-          <div class="body">
-            <h3><a href="https://github.com/google-ai-studio-1/monopoly-android">monopoly-android</a></h3>
-            <p>Metropolis Monopoly is a 3D Android board game with an original world-city board: 22 global properties, 4 Metro Lines, 2 utilities, full official-style rules, auctions, trades, mortgages, and deterministic genius bots. Built with Kotlin, Jetpack Compose, and a Three.js WebView board with synthesized audio. Offline single-player, Android 7.0 and up.</p>
-          </div>
-        </li>
-        <li>
-          <span class="lang">Kotlin</span>
-          <div class="body">
-            <h3><a href="https://github.com/google-ai-studio-1/aemu_postoffice_android">aemu_postoffice_android</a></h3>
-            <p>Android-hosted PSP ad-hoc multiplayer server based on Aemu Postoffice. Provides relay, ad-hoc control, and HTTP status services with foreground service, player/session monitoring, editable configuration and game database, JSON import/export, and log tools. Kotlin + Jetpack Compose; README covers build, networking, operations, and GPL-3.0 licensing.</p>
-          </div>
-        </li>
-        <li>
-          <span class="lang">Skill</span>
-          <div class="body">
-            <h3><a href="https://github.com/google-ai-studio-1/claude-zack-low-poly-films">claude-zack-low-poly-films</a></h3>
-            <p>Claude Zack Low Poly Films is a skill for making 3D cartoon 'what if' explainer shorts in the Zack D. Films' style, in code with real three.js. It builds low-poly people, props and effects, a blue studio sky, slow-motion and red ripples, with edge-tts voice, full-sentence subtitles from edge-tts, and synthesized sound effects, rendered in Remotion.</p>
-          </div>
-        </li>
-        <li>
-          <span class="lang">Kotlin</span>
-          <div class="body">
-            <h3><a href="https://github.com/google-ai-studio-1/gzbeast">gzbeast</a></h3>
-            <p>Android player for the Commodore 64 version of Altered Beast, with a Kotlin C64 runtime, VIC-II video rendering, SID audio synthesis, touch and controller input, and Lua mod support for gameplay hooks, memory, graphics, and assets. Includes the original C64 game data and a built-in guide to the modding API. Built for classic gaming and Lua modding.</p>
-          </div>
-        </li>
-      </ul>
-    </section>
-
-    <section id="collaborations" aria-labelledby="collaborations-title">
-      <h2 id="collaborations-title">Collaborations and contributions</h2>
-      <p class="section-note">Work in other people's repositories, plus the bot and the films that live outside GitHub.</p>
-      <ul class="index">
-        <li>
-          <span class="lang">Library</span>
-          <div class="body">
-            <h3><a href="https://github.com/qodalf2-svg/zanliex-zapo">zanliex-zapo</a></h3>
-            <p>A WhatsApp library I build with Fauzan as a collaborator. It is a fork of zapo with a single-file SQLite session, a modular socket API, and native view-once support. Install it with <code>npm i zanliex-zapo</code>.</p>
-          </div>
-        </li>
-        <li>
-          <span class="lang">Upstream</span>
-          <div class="body">
-            <h3><a href="https://github.com/vinikjkkj/zapo/pull/381">zapo pull request #381</a></h3>
-            <p>Added channel media support to the zapo WhatsApp library and was merged upstream. Two follow-up pull requests, <a href="https://github.com/vinikjkkj/zapo/pull/382">#382</a> and <a href="https://github.com/vinikjkkj/zapo/pull/383">#383</a>, cover group status with custom lists and live photos.</p>
-          </div>
-        </li>
-        <li>
-          <span class="lang">Bot</span>
-          <div class="body">
-            <h3><a href="https://drive.google.com/file/d/1NcIa-6B1Md_0I7JtE0rgAWa6s-ZFCnp-/view?usp=drivesdk">zapo-bot</a></h3>
-            <p>My own WhatsApp bot. It runs dozens of plugins for statuses, stickers, media, and group tools, and every command has to work in private chats, groups, and channels.</p>
-          </div>
-        </li>
-        <li>
-          <span class="lang">Films</span>
-          <div class="body">
-            <h3><a href="https://www.instagram.com/zacklowpolyfilms/">Zack L. Films</a></h3>
-            <p>Where I post low-poly short films.</p>
-          </div>
-        </li>
-      </ul>
-    </section>
-
-    <section id="elsewhere" aria-labelledby="elsewhere-title">
-      <h2 id="elsewhere-title">Elsewhere</h2>
-      <p class="section-note">The same name in the places the work actually appears.</p>
-      <ul class="elsewhere">
-        <li><a href="https://github.com/google-ai-studio-1">GitHub <span>google-ai-studio-1</span></a></li>
-        <li><a href="https://www.instagram.com/zacklowpolyfilms/">Instagram <span>zacklowpolyfilms</span></a></li>
-        <li><a href="https://www.threads.com/@zacklowpolyfilms">Threads <span>@zacklowpolyfilms</span></a></li>
-      </ul>
-    </section>
-
-    <footer>
-      <p>A personal, non-commercial portfolio. One static page, no trackers.</p>
-    </footer>
-  </main>
+  <div class="hero" id="top">
+    <h1>Bowo</h1>
+    <p class="hero-copy">WhatsApp tooling, Android apps, and low-poly films, tested on a low-end phone until they hold up.</p>
+    <a class="cta" href="#repositories">See my repositories</a>
+  </div>
+  <svg class="facets" viewBox="0 0 480 360" aria-hidden="true" focusable="false">
+    <polygon points="60,360 240,60 330,360" fill="#14532d"/>
+    <polygon points="240,60 420,360 330,360" fill="#1d6fb8"/>
+    <polygon points="240,60 330,360 240,360" fill="#d9fdd3" opacity=".85"/>
+    <polygon points="0,360 150,180 240,360" fill="#0e4a36"/>
+    <polygon points="330,360 420,360 480,220" fill="#25d366" opacity=".55"/>
+  </svg>
 </div>
+
+<main id="main">
+  <section id="repositories" aria-labelledby="repositories-title">
+    <h2 id="repositories-title">My repositories</h2>
+    <p class="section-note">Four public repositories, described the way they are described on GitHub. Everything public I have made there is on this page.</p>
+    <ul class="repos">
+      <li>
+        <span class="lang">Kotlin</span>
+        <h3><a href="https://github.com/google-ai-studio-1/monopoly-android">monopoly-android</a></h3>
+        <p>Metropolis Monopoly is a 3D Android board game with an original world-city board: 22 global properties, 4 Metro Lines, 2 utilities, full official-style rules, auctions, trades, mortgages, and deterministic genius bots. Built with Kotlin, Jetpack Compose, and a Three.js WebView board with synthesized audio. Offline single-player, Android 7.0 and up.</p>
+      </li>
+      <li>
+        <span class="lang">Kotlin</span>
+        <h3><a href="https://github.com/google-ai-studio-1/aemu_postoffice_android">aemu_postoffice_android</a></h3>
+        <p>Android-hosted PSP ad-hoc multiplayer server based on Aemu Postoffice. Provides relay, ad-hoc control, and HTTP status services with foreground service, player/session monitoring, editable configuration and game database, JSON import/export, and log tools. Kotlin + Jetpack Compose; README covers build, networking, operations, and GPL-3.0 licensing.</p>
+      </li>
+      <li>
+        <span class="lang">Skill</span>
+        <h3><a href="https://github.com/google-ai-studio-1/claude-zack-low-poly-films">claude-zack-low-poly-films</a></h3>
+        <p>Claude Zack Low Poly Films is a skill for making 3D cartoon 'what if' explainer shorts in the Zack D. Films' style, in code with real three.js. It builds low-poly people, props and effects, a blue studio sky, slow-motion and red ripples, with edge-tts voice, full-sentence subtitles from edge-tts, and synthesized sound effects, rendered in Remotion.</p>
+      </li>
+      <li>
+        <span class="lang">Kotlin</span>
+        <h3><a href="https://github.com/google-ai-studio-1/gzbeast">gzbeast</a></h3>
+        <p>Android player for the Commodore 64 version of Altered Beast, with a Kotlin C64 runtime, VIC-II video rendering, SID audio synthesis, touch and controller input, and Lua mod support for gameplay hooks, memory, graphics, and assets. Includes the original C64 game data and a built-in guide to the modding API. Built for classic gaming and Lua modding.</p>
+      </li>
+    </ul>
+  </section>
+
+  <section id="collaborations" aria-labelledby="collaborations-title">
+    <h2 id="collaborations-title">Collaborations and contributions</h2>
+    <p class="section-note">Work in other people's repositories, plus the bot and the films that live outside GitHub.</p>
+    <ul class="collab">
+      <li>
+        <div>
+          <h3><a href="https://github.com/qodalf2-svg/zanliex-zapo">zanliex-zapo</a></h3>
+          <p>A WhatsApp library I build with Fauzan as a collaborator. It is a fork of zapo with a single-file SQLite session, a modular socket API, and native view-once support. Install it with <code>npm i zanliex-zapo</code>.</p>
+        </div>
+        <span class="lang">Library</span>
+      </li>
+      <li>
+        <div>
+          <h3><a href="https://github.com/vinikjkkj/zapo/pull/381">zapo pull request #381</a></h3>
+          <p>Added channel media support to the zapo WhatsApp library and was merged upstream. Two follow-up pull requests, <a href="https://github.com/vinikjkkj/zapo/pull/382">#382</a> and <a href="https://github.com/vinikjkkj/zapo/pull/383">#383</a>, cover group status with custom lists and live photos.</p>
+        </div>
+        <span class="lang">Upstream</span>
+      </li>
+      <li>
+        <div>
+          <h3><a href="https://drive.google.com/file/d/1NcIa-6B1Md_0I7JtE0rgAWa6s-ZFCnp-/view?usp=drivesdk">zapo-bot</a></h3>
+          <p>My own WhatsApp bot. It runs dozens of plugins for statuses, stickers, media, and group tools, and every command has to work in private chats, groups, and channels.</p>
+        </div>
+        <span class="lang">Bot</span>
+      </li>
+      <li>
+        <div>
+          <h3><a href="https://www.instagram.com/zacklowpolyfilms/">Zack L. Films</a></h3>
+          <p>Where I post low-poly short films.</p>
+        </div>
+        <span class="lang">Films</span>
+      </li>
+    </ul>
+  </section>
+
+  <section id="elsewhere" aria-labelledby="elsewhere-title">
+    <h2 id="elsewhere-title">Elsewhere</h2>
+    <p class="section-note">The same name in the places the work actually appears.</p>
+    <ul class="elsewhere">
+      <li><a href="https://github.com/google-ai-studio-1">GitHub <span>google-ai-studio-1</span></a></li>
+      <li><a href="https://www.instagram.com/zacklowpolyfilms/">Instagram <span>zacklowpolyfilms</span></a></li>
+      <li><a href="https://www.threads.com/@zacklowpolyfilms">Threads <span>@zacklowpolyfilms</span></a></li>
+    </ul>
+  </section>
+</main>
+
+<footer>
+  <p>A personal, non-commercial portfolio. One static page, no trackers.</p>
+</footer>
 
 <script>
 (function(){
