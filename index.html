@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
 <title>Bowo</title>
 <meta name="description" content="Bowo builds WhatsApp tooling, Android apps, and low-poly short films. Everything public he has made on GitHub, in one place.">
 <meta name="theme-color" content="#0b3d2e">
@@ -34,13 +34,16 @@
   --line:#2a4034;
   --focus:#8ab4f8;
 }
-*{box-sizing:border-box}
-html{scroll-behavior:smooth}
+*{box-sizing:border-box;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+html{scroll-behavior:smooth;scrollbar-width:none;-ms-overflow-style:none;touch-action:pan-x pan-y}
+html::-webkit-scrollbar,body::-webkit-scrollbar,*::-webkit-scrollbar{display:none;width:0;height:0}
 body{
   margin:0;background:var(--mist);color:var(--ink);
   font-family:"Trebuchet MS","Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;
   font-size:1.0625rem;line-height:1.65;overflow-wrap:break-word;
+  scrollbar-width:none;-ms-overflow-style:none;touch-action:pan-x pan-y;
 }
+img,svg,a{-webkit-user-drag:none}
 a{color:var(--link);text-underline-offset:.18em;text-decoration-thickness:.08em}
 a:hover{color:var(--pine-soft)}
 a:focus-visible,button:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
@@ -219,7 +222,7 @@ footer p{margin:0;max-width:44rem}
         <li>
           <span class="lang">Bot</span>
           <div class="body">
-            <h3>zapo-bot</h3>
+            <h3><a href="https://drive.google.com/file/d/1NcIa-6B1Md_0I7JtE0rgAWa6s-ZFCnp-/view?usp=drivesdk">zapo-bot</a></h3>
             <p>My own WhatsApp bot. It runs dozens of plugins for statuses, stickers, media, and group tools, and every command has to work in private chats, groups, and channels.</p>
           </div>
         </li>
@@ -250,6 +253,22 @@ footer p{margin:0;max-width:44rem}
 </div>
 
 <script>
+(function(){
+  ['contextmenu','selectstart','dragstart','copy','cut'].forEach(function(name){
+    document.addEventListener(name,function(event){event.preventDefault();});
+  });
+  document.addEventListener('gesturestart',function(event){event.preventDefault();});
+  document.addEventListener('touchmove',function(event){
+    if(event.touches&&event.touches.length>1){event.preventDefault();}
+  },{passive:false});
+  document.addEventListener('wheel',function(event){
+    if(event.ctrlKey||event.metaKey){event.preventDefault();}
+  },{passive:false});
+  document.addEventListener('keydown',function(event){
+    var key=(event.key||'').toLowerCase();
+    if((event.ctrlKey||event.metaKey)&&(key==='+'||key==='-'||key==='='||key==='0'||key==='c'||key==='x'||key==='a')){event.preventDefault();}
+  });
+})();
 (function(){
   var root=document.documentElement;
   var button=document.getElementById('theme');
